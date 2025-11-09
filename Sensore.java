@@ -1,3 +1,5 @@
+import java.util.Locale;
+
 public class Sensore {
     private String ip;
     private double latitudine;
