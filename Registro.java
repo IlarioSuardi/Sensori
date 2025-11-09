@@ -1,3 +1,6 @@
+import java.util.Calendar;
+
+
 public class Registro {
     private Sensore[] sensori;
     private int numeroSensori;
@@ -39,19 +42,32 @@ public class Registro {
         return null;
     }
 
-    public void mostraSensori(){
-        for(int i=0; i< numeroSensori; i++){
-            System.out.println(sensori[i]);
+    public String mostraSensori() {
+        String elenco="";
+        for (int i = 0; i < numeroSensori; i++) {
+            elenco=elenco + sensori[i];
         }
+        return elenco;
     }
 
-    public void trovaSensoriArea(double latMin, double latMax, double lonMin, double lonMax){
+    public String trovaSensoriArea(double latMin, double latMax, double lonMin, double lonMax){
+        String trovato="";
         for(int i=0; i<numeroSensori;i++){
             Sensore s=sensori[i];
-            if(s.getLatitudine() >= latMin && s.getLatitudine() <= latMax &&
-                    s.getLongitudine() >= lonMin && s.getLongitudine() <= lonMax) {
-                System.out.println(s);
+            if(s.getLatitudine() >= latMin && s.getLatitudine() <= latMax && s.getLongitudine() >= lonMin && s.getLongitudine() <= lonMax) {
+                trovato=trovato + s;
             }
         }
+        return trovato;
+    }
+
+    public String trovaSensoriBatteriaVecchia(){
+        String elenco="";
+        for(int i=0; i< numeroSensori; i++){
+            if (sensori[i].batteriaDaSostituire()){
+                elenco=elenco + sensori[i];
+            }
+        }
+        return elenco;
     }
 }

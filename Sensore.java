@@ -1,18 +1,18 @@
-import java.util.Locale;
+import java.util.Calendar;
 
 public class Sensore {
     private String ip;
     private double latitudine;
     private double longitudine;
-    private ? dataIstallazione;
-    private ? dataUltimaSostituzione;
+    private Calendar dataIstallazione;
+    private Calendar dataUltimaSostituzione;
 
-    public Sensore(String ip, double latitudine, double longitudine, dataIstallazione, dataUltimaSostituzione){
+    public Sensore(String ip, double latitudine, double longitudine, Calendar dataIstallazione, Calendar dataUltimaSostituzione){
         this.ip = ip;
         this.latitudine = latitudine;
         this.longitudine = longitudine;
         this.dataIstallazione = dataIstallazione;
-        this.setDataUltimaSostituzione = setDataUltimaSostituzione;
+        this.dataUltimaSostituzione = dataUltimaSostituzione;
     }
 
     public String getIp(){
@@ -27,19 +27,23 @@ public class Sensore {
         return longitudine;
     }
 
-    public ? getDataIstallazione(){
+    public Calendar getDataIstallazione(){
         return dataIstallazione;
     }
 
-    public ? getDataUltimaSostituzione(){
-        return setDataUltimaSostituzione;
+    public Calendar getDataUltimaSostituzione(){
+        return dataUltimaSostituzione;
     }
 
-    public void setDataUltimaSostituzione(? data){
-        this.setDataUltimaSostituzione=data;
+    public void setDataUltimaSostituzione(Calendar data){
+        this.dataUltimaSostituzione=data;
+    }
+
+    public boolean batteriaDaSostituire() {
     }
 
     public String toString(){
-        return "Sensore: (ip=" + ip + " lat=" + latitudine + " lon=" + longitudine + " installazione=" + dataIstallazione + " ultimaSostituzione=" + setDataUltimaSostituzione +")";
+        return "Sensore: (ip=" + ip + " lat=" + latitudine + " lon=" + longitudine + " installazione=" + dataIstallazione + " ultimaSostituzione=" + dataUltimaSostituzione +")";
     }
+
 }
